@@ -1,0 +1,11 @@
+data/runs/
+build/
+frontend/node_modules/
+frontend/dist/
+frontend/package-lock.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.npm-cache/
+.devtools/

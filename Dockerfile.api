@@ -14,6 +14,7 @@ COPY solver /app/solver
 COPY scripts /app/scripts
 COPY harness /app/harness
 COPY data/fixtures /app/data/fixtures
+COPY data/neg_policy.txt /app/data/neg_policy.txt
 COPY backend/app /app/app
 
 RUN mkdir -p /app/data/runs \

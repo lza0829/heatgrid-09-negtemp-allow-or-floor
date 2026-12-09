@@ -92,6 +92,31 @@ def api_batch():
     return ui_only(suite.batch_fields_view())
 
 
+@app.get("/api/neg-policy")
+def api_neg_policy():
+    policy = suite.current_neg_policy()
+    cn = suite.NEG_FLOOR_CN if policy == suite.NEG_FLOOR else suite.NEG_KEEP_CN
+    return ui_only(
+        {
+            "title": "负温听边",
+            "summary": f"当前口径：{cn}（{policy}）",
+            "lines": [
+                f"权威文件 data/neg_policy.txt：{policy}",
+                "neg_keep＝负值可交付，保留真实负样点" if policy == suite.NEG_KEEP
+                else "neg_floor＝负值改零，对外负样点一律为零",
+                "截面、帽内、批跑、双槽、并表共用此口径",
+            ],
+            "ok": True,
+            "neg_policy": policy,
+        }
+    )
+
+
+@app.post("/api/neg-gate")
+def api_neg_gate():
+    return ui_only(suite.neg_gate_view())
+
+
 @app.get("/api/guide")
 def api_guide():
     return ui_only(suite.guide_view())

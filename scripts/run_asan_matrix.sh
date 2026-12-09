@@ -6,7 +6,8 @@ BIN="$ROOT/build/asan/heat_solve"
 LOG="$ROOT/data/runs/asan_matrix.log"
 mkdir -p "$ROOT/data/runs"
 : > "$LOG"
-for d in "$ROOT/data/fixtures"/slot_* "$ROOT/data/fixtures"/oob_* "$ROOT/data/fixtures"/midrst_*; do
+NEG_POLICY="${NEG_POLICY:-$(sed -n 's/^policy[[:space:]]*//p' "$ROOT/data/neg_policy.txt" | tr -d '[:space:]')}"
+for d in "$ROOT/data/fixtures"/slot_* "$ROOT/data/fixtures"/oob_* "$ROOT/data/fixtures"/midrst_* "$ROOT/data/fixtures"/neg_*; do
   [[ -d "$d" ]] || continue
   [[ -f "$d/reference.csv" ]] || continue
   echo "=== $(basename "$d") ===" >>"$LOG"
@@ -14,7 +15,7 @@ for d in "$ROOT/data/fixtures"/slot_* "$ROOT/data/fixtures"/oob_* "$ROOT/data/fi
   ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
     "$BIN" "$d/grid_spec.txt" "$d/boundary.txt" "$d/sources.txt" \
     "$d/reference.csv" "$ROOT/data/runs/asan_$(basename "$d").csv" \
-    "$(tr -d '[:space:]' < "$d/err_cap.txt")" >>"$LOG" 2>&1
+    "$(tr -d '[:space:]' < "$d/err_cap.txt")" "$NEG_POLICY" >>"$LOG" 2>&1
   echo "code=$?" >>"$LOG"
   set -e
 done

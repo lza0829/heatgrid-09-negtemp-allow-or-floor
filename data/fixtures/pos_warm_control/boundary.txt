@@ -1,0 +1,5 @@
+# edge mode value
+west fixed 1.0
+east fixed 1.0
+south fixed 1.0
+north fixed 1.0

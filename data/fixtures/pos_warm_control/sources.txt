@@ -1,0 +1,2 @@
+# i j power name
+8 8 2.0 中心暖斑
